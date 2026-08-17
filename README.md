@@ -1,45 +1,134 @@
-﻿## Collaborative Code Editor System Design.
-![image](https://github.com/user-attachments/assets/95fb8a09-ae3d-4fe4-badc-0e85e72ef618)
+﻿# Collab Code – Real-Time Collaborative Code Editor
 
+Collab Code is a web-based real-time collaborative code editor and online code execution platform.
 
-## Code Compilation System Design.
-![image](https://github.com/user-attachments/assets/830b079a-b63b-4762-b63c-eaff53f1950f)
+It allows multiple users to join the same coding room, write and edit code together in real time, provide custom input, and execute programs directly from the browser.
 
+The project supports multiple programming languages and uses Docker containers for isolated code execution.
 
-## Video Demo 
-[Watch on Youtube](https://youtu.be/afwZ4l_ZRMQ?si=WwQgzC0g1YT7C6Xk) - 
-[Check LinkedIn Post](https://www.linkedin.com/feed/update/urn:li:activity:7263061074076205056)
+---
 
+## 🚀 Features
 
-## set up and run
-```bash
-cd ./app
-```
-write to all 4 services. 
-```bash
-cd ./frontend (eg. of 1 service)
-npm i 
-```
-now open docker desktop.
-after write in terminal
+- Real-time collaborative code editing
+- Create and join coding rooms
+- Unique invitation/room code
+- Multiple users in the same coding session
+- Real-time code synchronization using WebSocket
+- Real-time language synchronization
+- Real-time input synchronization
+- Connected users display
+- Monaco Code Editor
+- Custom program input
+- Program output display
+- Execution time measurement
+- Multi-language code execution
+- Docker-based code execution
+- Download source code
+- Clear output
+- Resource limits for code execution
 
-```bash
-cd ../..
-docker-compose up -d
-```
+---
 
-then run 
-```bash 
-npm run dev
-```
+## 💻 Supported Programming Languages
 
-which start 4 different services.
+| Language | Docker Environment |
+|----------|-------------------|
+| Python | Python 3.9 |
+| JavaScript | Node.js 18 |
+| Java | Eclipse Temurin 17 |
+| C++ | GCC |
+| Go | Go 1.18 |
+| Rust | Rust |
 
-## Demo 
-![image](https://github.com/user-attachments/assets/30966c66-9984-4721-98cd-0b45709a1481)
-![image](https://github.com/user-attachments/assets/78a842e2-0c12-4423-bbf9-fbacb41997fd)
-![image](https://github.com/user-attachments/assets/ae41bc9f-fb0b-4044-9ea2-c809df57987b)
+---
 
+## 🛠️ Technologies Used
 
+### Frontend
 
+- React.js
+- TypeScript
+- Vite
+- Monaco Editor
+- Tailwind CSS
+- Recoil
+- React Icons
 
+### Backend
+
+- Node.js
+- Express.js
+- WebSocket (`ws`)
+
+### Message Queue & Communication
+
+- Redis
+- Redis Queue
+- Redis Pub/Sub
+
+### Code Execution
+
+- Docker
+- Language-specific Docker Images
+
+### Project Management
+
+- Turborepo
+- npm
+
+---
+
+## 🏗️ System Architecture
+
+```text
+                     COLLAB CODE
+                          |
+                          v
+              +----------------------+
+              | React + TypeScript   |
+              | Monaco Code Editor   |
+              +----------+-----------+
+                         |
+                +--------+--------+
+                |                 |
+               HTTP           WebSocket
+                |                 |
+                v                 v
+       +---------------+   +---------------+
+       | Express       |   | WebSocket     |
+       | Server        |   | Server        |
+       +-------+-------+   +-------+-------+
+               |                   |
+               |                   |
+               +--------+----------+
+                        |
+                      Redis
+                 Queue / PubSub
+                        |
+                        v
+                 +-------------+
+                 |   Worker    |
+                 +------+------+
+                        |
+                        v
+                     Docker
+                        |
+        +---------------+---------------+
+        |       |       |       |       |
+        v       v       v       v       v
+     Python   Java   JavaScript  C++   Go/Rust
+     Docker   Docker    Docker   Docker  Docker
+        |       |        |        |       |
+        +-------+--------+--------+-------+
+                        |
+                      Output
+                        |
+                        v
+                      Redis
+                        |
+                        v
+                 WebSocket Server
+                        |
+                        v
+                     Frontend
